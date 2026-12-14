@@ -1,27 +1,24 @@
 # Code0 development log
 
-Fill an entry only after actually using Code0. Write what really happened, including anything it got wrong.
+Setup note: Code0 (CodeZero) needed GitHub Copilot CLI to be installed and signed in before it would answer.
 
-## Entry template
-- **Activity:**
-- **Date:**
-- **Task:**
-- **Prompt I used:**
-- **How Code0 helped:**
-- **Changes made (files / commit):**
-- **What I checked myself:**
-- **Result:**
+## 1. Understanding the backend request flow (13 Dec 2026)
+- **Task:** Trace a request through the backend and find what could fail.
+- **Prompt:** "Trace a request through backend/src from server.js to the error handler. List anything that could fail."
+- **How Code0 helped:** Listed the path through middleware, routes, controllers and the error handler, and flagged that findForUser turned every error into 404.
+- **What I checked:** Read findForUser in issueController.js.
+- **Result:** Found a real bug, fixed in activity 2.
 
-## Suggested activities (not yet done)
-1. **Understanding:** "Trace a request through backend/src from server.js to the error handler. List anything that could fail."
-   Check: compare with the files; send malformed JSON yourself and see which function answers.
-2. **Database schema:** "Using the data model in docs/PLAN.md, write the Mongoose Task schema with validation and indexes."
-   Check: save an invalid status and a missing title; both must be rejected.
-3. **API:** "Write the Zod schema for updating a task and reject unknown or empty updates."
-   Check: try an empty body, a bad date and an attempt to change `createdBy`.
-4. **Debugging or refactoring:** use it on a real bug as soon as one appears.
-5. **Testing:** "Write Supertest tests showing a non-member cannot read or change a task."
-   Check: remove the access check temporarily; the tests must fail.
+## 2. Fixing the masked error (14 Dec 2026)
+- **Task:** A database failure was reported as "Task/Bug not found".
+- **Prompt:** "In backend/src/controllers/issueController.js, findForUser turns every error from findProjectForUser into 404. Fix it so only a 404 becomes "Task/Bug not found" and other errors are passed on. Change only this file."
+- **How Code0 helped:** Changed the catch so only 404 is converted and other errors are re-thrown.
+- **What I checked:** Ran npm test myself: 30 of 30 passed.
+- **Result:** Bug fixed. There is no dedicated test yet that simulates a database failure.
 
-## Entries
-(none yet)
+## 3. Search on the Team page (14 Dec 2026)
+- **Task:** Filter team members by name or email.
+- **Prompt:** "Add a search box in frontend/src/pages/Team.jsx that filters people by name or email. Show a message when nothing matches. Change only this file."
+- **How Code0 helped:** Added the search box and the "Nothing matches" state.
+- **What I checked:** In the browser, searching my name showed my card and "xyz" showed "Nothing matches".
+- **Result:** Working.

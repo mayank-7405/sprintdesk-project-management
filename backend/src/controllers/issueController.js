@@ -27,8 +27,11 @@ export function createIssueController({
   async function findForUser(id, userId) {
     const item = await Model.findById(id);
     if (!item) throw new AppError(404, `${label} not found`);
-    const project = await findProjectForUser(item.project, userId).catch(() => {
-      throw new AppError(404, `${label} not found`);
+    const project = await findProjectForUser(item.project, userId).catch((error) => {
+      if (error instanceof AppError && error.status === 404) {
+        throw new AppError(404, `${label} not found`);
+      }
+      throw error;
     });
     return { item, project };
   }
