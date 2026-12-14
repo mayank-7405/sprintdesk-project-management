@@ -107,7 +107,13 @@ Success: `{ success: true, data }`. Failure: `{ success: false, message, errors?
 API tests cover authentication, validation, permissions, project deletion, comments, bugs and dashboard counts. They use a separate `sprintdesk_test` database on your MongoDB server and wipe only that database. The frontend is checked with lint, a production build and browser walkthroughs; it has no automated test suite in the repository.
 
 ## AI development experience
-Claude (Anthropic) was the main assistant and generated much of the code. Code0 was used for the activities recorded in [docs/CODE0_LOG.md](docs/CODE0_LOG.md).
+Claude (Anthropic) was the main assistant and generated much of the code. Code0 (CodeZero) was used for the three activities below. It needed GitHub Copilot CLI to be installed and signed in first. Exact prompts are in [docs/CODE0_LOG.md](docs/CODE0_LOG.md).
+
+| Activity | How Code0 helped | What I verified | Outcome |
+|---|---|---|---|
+| Understanding the backend request flow | Traced the path to the error handler and flagged that `findForUser` turned every error into 404 | Read `findForUser` in `issueController.js` | A real bug was found |
+| Debugging that error handling | Changed it so only 404 is converted and other errors are passed on | Ran `npm test`: 30/30 passed (no dedicated database-failure test yet) | Bug fixed |
+| Search on the Team page | Added filtering by name or email and a "Nothing matches" state | Tried a matching and a non-matching search in the browser | Working |
 
 ## Known limitations
 - The login token is kept in `localStorage`, so it would be exposed by a script injection (XSS); tokens are short-lived.
